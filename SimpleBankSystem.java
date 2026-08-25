@@ -7,100 +7,139 @@ public class SimpleBankSystem
     static String name;
     static double balance = 0;
     static boolean accountCreated = false;
-    
-     
-	Public static void main(String[] args) {
 
-Char choice;
+    public static void main(String[] args)
+    {
+        char choice;
 
-Do{
-        System.out.print(“Main Menu:\n” +”a: Creat an account\n”+”b: deposit\n”+”c: Withdraw\n”+”d: Show balance\n”+”e:exit\n”) ;
-                    
-Choice = in.next().toLowerCase().charAt(0);
-                              
- Switch (choice){
- Case ‘a’  : creatAnAccount(); break;
-                                                                                        
- Case ‘b’ : deposit();   break ;                                                                                
-Case ‘c’:  withdraw(); break;                                                                                  
- Case ‘d’ : viewBalance(); break ;                                                                               
-Case ‘e’  : 
-                    System.out.println(“Thank you for using Simple Banking System.”);
-                    Break;
-                Default:
-                    System.out.println(“Invalid choice. Please try again.”);                                               
-                                                            
-                                                                      
-                                                                                          }			}	while (choice !=’e’);		}																													
-	
+        do
+        {
+            System.out.print(
+                "\nMain Menu:\n" +
+                "a: Create an account\n" +
+                "b: Deposit\n" +
+                "c: Withdraw\n" +
+                "d: Show balance\n" +
+                "e: Exit\n" +
+                "Choose an option: "
+            );
 
-Public static void creatAnAccount() {
-    
-If (accountCreated){
-System.out.println(“Account already existed”);        
-Return;}   
+            choice = in.next().toLowerCase().charAt(0);
 
-System.out.println(“Enter your name”);    
-    In.nextLine();
-Name = in.nextLine();
-Balance =0;
-accountCreated = true;
+            switch (choice)
+            {
+                case 'a':
+                    createAnAccount();
+                    break;
 
-System.out.println(“Welcome “+name+”, account is created successfully”);    
-        
-                }
+                case 'b':
+                    deposit();
+                    break;
 
-Public static void deposit() {
-    
-If(!accountCreated){
-    
-System.out.println(“please make an account first”);    
-    
-    Return;}   
-    
-System.out.println(“Enter an amount to deposit”);
-Double amount = in.nextDouble();
+                case 'c':
+                    withdraw();
+                    break;
 
-If (amount<=0){
-System.out.println(“Invalid amount”);
-     }
+                case 'd':
+                    viewBalance();
+                    break;
 
-Else{ balance +=amount ;
-System.out.println(“Deposit Successful”);
-}
-     
+                case 'e':
+                    System.out.println(
+                        "Thank you for using Simple Banking System."
+                    );
+                    break;
+
+                default:
+                    System.out.println(
+                        "Invalid choice. Please try again."
+                    );
             }
-            
-Public static void withdraw(){         
-  If(!accountCreated){
-    
-System.out.println(“please make an account first”);    
-    
-    Return;}
-    
- System.out.println(“enter an amount to withdraw”);
- Double amount = in.nextDouble();
+        }
+        while (choice != 'e');
 
-If(amount<=0 || amount>balance) {
-                          
-System.out.println(“Invalid or insufficient amount”);
+        in.close();
+    }
 
-}     else{ balance -=amount ;  
-              
-System.out.println(“withdrawal successful”);}
-                              
-  }            
+    public static void createAnAccount()
+    {
+        if (accountCreated)
+        {
+            System.out.println("Account already exists.");
+            return;
+        }
 
-Public static void viewBalance() {
+        System.out.print("Enter your name: ");
 
-If(!accountCreated){
-    
-System.out.println(“please make an account first”);    
-    
-    Return;}
-System.out.println(“your current balance is “+ balance);
+        // Consume the newline remaining after reading the menu choice
+        in.nextLine();
+        name = in.nextLine();
 
+        balance = 0;
+        accountCreated = true;
+
+        System.out.println(
+            "Welcome " + name + ", your account was created successfully."
+        );
+    }
+
+    public static void deposit()
+    {
+        if (!accountCreated)
+        {
+            System.out.println("Please create an account first.");
+            return;
+        }
+
+        System.out.print("Enter an amount to deposit: ");
+        double amount = in.nextDouble();
+
+        if (amount <= 0)
+        {
+            System.out.println("Invalid amount.");
+        }
+        else
+        {
+            balance += amount;
+            System.out.println("Deposit successful.");
+        }
+    }
+
+    public static void withdraw()
+    {
+        if (!accountCreated)
+        {
+            System.out.println("Please create an account first.");
+            return;
+        }
+
+        System.out.print("Enter an amount to withdraw: ");
+        double amount = in.nextDouble();
+
+        if (amount <= 0 || amount > balance)
+        {
+            System.out.println(
+                "Invalid amount or insufficient balance."
+            );
+        }
+        else
+        {
+            balance -= amount;
+            System.out.println("Withdrawal successful.");
+        }
+    }
+
+    public static void viewBalance()
+    {
+        if (!accountCreated)
+        {
+            System.out.println("Please create an account first.");
+            return;
+        }
+
+        System.out.printf(
+            "Your current balance is %.2f%n",
+            balance
+        );
+    }
 }
-}
-
-
