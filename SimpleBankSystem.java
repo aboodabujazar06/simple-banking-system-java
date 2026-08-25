@@ -1,12 +1,12 @@
-Package Main ;
-Import java.util.Scanner;
-Public class simpleBankSystem {
+import java.util.Scanner;
 
-Static Scanner in= new Scanner (System.in);
-  
-Static String name ;
-Static double balance =0;
-Static boolean accountCreated= false ;
+public class SimpleBankSystem
+{
+    static Scanner in = new Scanner(System.in);
+
+    static String name;
+    static double balance = 0;
+    static boolean accountCreated = false;
     
      
 	Public static void main(String[] args) {
